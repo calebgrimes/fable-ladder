@@ -1,0 +1,10 @@
+{
+  "name": "ladder",
+  "version": "0.5.1",
+  "description": "Orchestrator plugin for Claude Code. In Codex it loads the skills only and runs no hook.",
+  "author": {
+    "name": "Caleb Grimes"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json"
+}
