@@ -97,7 +97,7 @@ that passed easily marks that kind of work as cheaper, and the next one starts a
 `.orchestrate/tier-log.md` keeps the outcomes, so the next build in the same project starts smarter.
 The always-on delegation policy carries a one-line version of the same rule into every session.
 
-Planner overrides: `ORCH_MODEL` (default `claude-opus-5-5`, falls back to `opus`), `ORCH_EFFORT`
+Planner overrides: `ORCH_MODEL` (default `claude-opus-5-6`, falls back to `opus`), `ORCH_EFFORT`
 (default `medium`).
 
 ## The conductor gate

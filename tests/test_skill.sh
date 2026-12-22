@@ -51,7 +51,7 @@ python3 -c "import ast,sys;ast.parse(open(sys.argv[1]).read(),feature_version=(3
 # Routing strings: Fable on top, Opus as planner, Sonnet default, Haiku bulk.
 head -1 "$skill/SKILL.md" | grep -qx -- '---' && grep -q '^name: orchestrate$' "$skill/SKILL.md" \
   && ok "frontmatter" || bad "frontmatter"
-for s in '| Conductor | Fable 5.1' 'claude-opus-5-5' 'Sonnet 5.5' 'Haiku 4.5' 'Opus 5.5 speaks:' 'Linear by default' 'Worker report format' 'Never route a worker to Fable' 'Choosing and correcting the tier' 'Scaling up' 'Scaling down' 'one rung up' 'At most two escalations per node' 'Tier: right | too low' 'tier-log.md' 'a tier problem. Fix the brief'; do
+for s in '| Conductor | Fable 5.1' 'claude-opus-5-6' 'Sonnet 5.5' 'Haiku 4.5' 'Opus 5.6 speaks:' 'Linear by default' 'Worker report format' 'Never route a worker to Fable' 'Choosing and correcting the tier' 'Scaling up' 'Scaling down' 'one rung up' 'At most two escalations per node' 'Tier: right | too low' 'tier-log.md' 'a tier problem. Fix the brief'; do
   grep -q -- "$s" "$skill/SKILL.md" && ok "SKILL.md has '$s'" || bad "SKILL.md missing '$s'"
 done
 for s in 'Prior attempt:' 'score <0-10>' 'Tier line'; do
@@ -67,7 +67,7 @@ a, b, c, d = map(int, m.groups())
 assert b == a + 1 and d == c + 1 and d <= 10
 assert s.count("| 0 | 1 | 2 |") == 1 and len(re.findall(r"^\| (Spec:|Reasoning depth \||Blast radius|Context to hold|Novelty \|)", s, re.M)) == 5
 EOF
-for s in 'sonnet (Sonnet 5.5)' 'haiku (Haiku 4.5)' 'claude-opus-5-5'; do
+for s in 'sonnet (Sonnet 5.5)' 'haiku (Haiku 4.5)' 'claude-opus-5-6'; do
   grep -q -- "$s" "$skill/scripts/ask_opus.sh" && ok "helper has '$s'" || bad "helper missing '$s'"
 done
 if [[ -f "$mod" ]]; then

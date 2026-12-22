@@ -82,7 +82,7 @@ LOG="$TMP/gate.log"
 # A second root. It adds test projects with fixed modes.
 R2="$TMP/root2"; mkdir -p "$R2"; mkcfg "$R2/config.json" "$H/test/warn=warn" "$H/test/off=off"
 # Transcript fixtures. Same shape as a real transcript line.
-for m in fable:claude-fable-5 opus:claude-opus-5-5 sonnet:claude-sonnet-5-5; do
+for m in fable:claude-fable-5 opus:claude-opus-5-6 sonnet:claude-sonnet-5-5; do
   printf '%s\n' '{"type":"user","message":{"role":"user","content":"hi"}}' \
     "{\"type\":\"assistant\",\"message\":{\"model\":\"${m#*:}\",\"content\":[]}}" \
     '{"type":"user","message":{"role":"user","content":"x"}}' > "$TMP/${m%%:*}.jsonl"
@@ -98,7 +98,7 @@ l = {"parentUuid": None, "isSidechain": False, "userType": "external", "cwd": "/
      "origin": {"kind": "human"}, "turnOrigin": "human"}
 m = {"parentUuid": l["uuid"], "isSidechain": False, "entrypoint": "cli", "type": "user", "uuid": "c0nd0001-0000-4000-8000-000000000002", "isMeta": True,
      "message": {"role": "user", "content": [{"type": "text", "text": "Base directory for this skill: /home/user/.claude/plugins/ladder/skills/conduct"}]}}
-a = {"parentUuid": m["uuid"], "type": "assistant", "entrypoint": "cli", "uuid": "c0nd0001-0000-4000-8000-000000000003", "message": {"model": "claude-opus-5-5", "role": "assistant", "content": []}}
+a = {"parentUuid": m["uuid"], "type": "assistant", "entrypoint": "cli", "uuid": "c0nd0001-0000-4000-8000-000000000003", "message": {"model": "claude-opus-5-6", "role": "assistant", "content": []}}
 open(sys.argv[1], "w").write("".join(json.dumps(x) + "\n" for x in (l, m, a)))
 PY
 pass=0; fail=0
@@ -1009,7 +1009,7 @@ def skill_body(parent):
         {"type": "text", "text": "Base directory for this skill: /home/user/.claude/plugins/ladder/skills/conduct\n\n# /conduct"}]})
     return r
 def assistant(parent):
-    r = base("assistant", parent); r["message"] = {"model": "claude-opus-5-5", "role": "assistant",
+    r = base("assistant", parent); r["message"] = {"model": "claude-opus-5-6", "role": "assistant",
         "content": [{"type": "tool_use", "id": "toolu_1", "name": "Bash", "input": {"command": "date"}}]}
     return r
 def tool_result(parent, text="ok"):
