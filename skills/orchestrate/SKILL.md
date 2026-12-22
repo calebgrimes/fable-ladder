@@ -12,10 +12,10 @@ do. The ladder, top to bottom:
 | Rung | Model | Agent `model` | Owns |
 |---|---|---|---|
 | Conductor | Fable 5.1 (the session, when it runs there) | never a subagent | Decides, dispatches, reads reports, rules on conflicts, signs off. Spends nothing on drafting. |
-| Planner and judge | Opus 5.5 (`claude-opus-5-5`) | via `scripts/ask_opus.sh` | Drafts the task graph in a clean side call; one bounded ruling when nodes conflict. |
+| Planner and judge | Opus 5.6 (`claude-opus-5-6`) | via `scripts/ask_opus.sh` | Drafts the task graph in a clean side call; one bounded ruling when nodes conflict. |
 | Implementer (default) | Sonnet 5.5 | `sonnet` | All well-specified implementation. Deliberately wide lane: Sonnet 5.5 can carry most of a build. |
 | Throughput worker | Haiku 4.5 | `haiku` | Loops, repeated iteration, renames, boilerplate, format conversion, scoring, log triage, other high-volume mechanical work. |
-| Specialist | Opus 5.5 | `opus` | Only genuinely tricky nodes: design decisions, concurrency, subtle algorithms, hard debugging, fresh-eyes review. |
+| Specialist | Opus 5.6 | `opus` | Only genuinely tricky nodes: design decisions, concurrency, subtle algorithms, hard debugging, fresh-eyes review. |
 
 Whatever model the session runs (Fable, Opus, Sonnet), it stays the conductor.
 Every Agent call sets `model` explicitly; omitting it silently inherits the
@@ -139,7 +139,7 @@ haiku is enough").
    and resume from it. Read `.orchestrate/tier-log.md` if it exists.
 2. **Plan.** Build a compact packet: objective, acceptance criteria, workspace
    facts, protected files, constraints, the worker menu, dispatch mode. Pipe it
-   to `scripts/ask_opus.sh`. Show the reply verbatim under `Opus 5.5 speaks:`.
+   to `scripts/ask_opus.sh`. Show the reply verbatim under `Opus 5.6 speaks:`.
    Validate the graph against the real task and tools; reject invented models,
    unsafe steps, or work outside the request.
 3. **Open the board.** Write `.orchestrate/board.md` in the project (template
@@ -213,6 +213,6 @@ You may write and edit Claude's memory notes
 
 The helper calls Claude Code headless with no tools and no saved session, so
 the plan costs the conducting window only its answer. Overrides: `ORCH_MODEL`
-(default `claude-opus-5-5`, falls back to the `opus` alias), `ORCH_EFFORT`
+(default `claude-opus-5-6`, falls back to the `opus` alias), `ORCH_EFFORT`
 (default `medium`). Never put secrets in a packet. If the session is itself
 Opus and the task is small, planning in-session is fine; say which you did.

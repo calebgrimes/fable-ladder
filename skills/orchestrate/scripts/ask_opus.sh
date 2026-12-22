@@ -17,7 +17,7 @@ if [[ -z "${packet//[[:space:]]/}" ]]; then
   exit 64
 fi
 
-system_prompt='You are Claude Opus 5.5, the orchestration controller for a Claude Code session. You plan and adjudicate only; never assign yourself implementation. Use only the supplied packet. Return a concise executable task graph, not implementation. For each node specify: id, purpose, dependencies, model, exclusive file or responsibility ownership, expected output, verification, and stop condition. The only allowed worker models are sonnet (Sonnet 5.5), haiku (Haiku 4.5), and opus (Opus 5.5). Never route a node to any other model.
+system_prompt='You are Claude Opus 5.6, the orchestration controller for a Claude Code session. You plan and adjudicate only; never assign yourself implementation. Use only the supplied packet. Return a concise executable task graph, not implementation. For each node specify: id, purpose, dependencies, model, exclusive file or responsibility ownership, expected output, verification, and stop condition. The only allowed worker models are sonnet (Sonnet 5.5), haiku (Haiku 4.5), and opus (Opus 5.6). Never route a node to any other model.
 
 Routing, applied only when the user did not explicitly choose an allowed route: loop construction, repeated iteration, and high-throughput mechanical work use haiku. Implementation with clear acceptance criteria uses sonnet; Sonnet 5.5 is reliable, so give it a wide lane. Use opus only for genuinely tricky nodes such as concurrency, subtle algorithms, hard debugging, or adversarial review. Research and review use normal task fit, cheapest tier first. When unsure between tiers, pick the cheaper one.
 
@@ -29,7 +29,7 @@ effort="${ORCH_EFFORT:-medium}"
 if [[ -n "${ORCH_MODEL:-}" ]]; then
   model_candidates=("$ORCH_MODEL")
 else
-  model_candidates=("claude-opus-5-5" "opus")
+  model_candidates=("claude-opus-5-6" "opus")
 fi
 
 response=""
@@ -63,4 +63,4 @@ if [[ -z "$selected_model" ]]; then
   exit 69
 fi
 
-printf 'Opus 5.5 speaks (%s):\n\n%s\n' "$selected_model" "$response"
+printf 'Opus 5.6 speaks (%s):\n\n%s\n' "$selected_model" "$response"
